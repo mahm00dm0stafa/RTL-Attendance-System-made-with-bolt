@@ -1,0 +1,4 @@
+project_id = "bolt"
+
+[functions.manage-teacher]
+verify_jwt = true
