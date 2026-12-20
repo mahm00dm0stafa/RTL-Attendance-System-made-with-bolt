@@ -18,8 +18,18 @@ body {
   gap: 12px;
 }
 
+.print-barcode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
 .print-card {
   min-height: 220px;
+}
+
+.print-barcode-grid .print-card {
+  min-height: 160px;
 }
 
 @media print {
@@ -37,12 +47,21 @@ body {
     gap: 6mm;
   }
 
+  .print-barcode-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4mm;
+  }
+
   .print-card {
     height: 82mm;
     min-height: 0;
     overflow: hidden;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .print-barcode-grid .print-card {
+    height: 55mm;
   }
 
   .print-page-break {

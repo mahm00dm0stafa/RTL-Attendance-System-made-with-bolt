@@ -130,9 +130,12 @@ export default function ScanPage() {
       lastCodeRef.current = code;
       lastCodeTimeRef.current = now;
 
-      const student = students.find((s) => s.qr_code === code.trim());
+      const findStudent = (pool: Student[]) =>
+        pool.find((s) => s.code === code.trim()) ?? pool.find((s) => s.qr_code === code.trim());
+
+      const student = findStudent(students);
       if (!student) {
-        const elsewhere = allStudents.find((s) => s.qr_code === code.trim());
+        const elsewhere = findStudent(allStudents);
         if (elsewhere) {
           const g = groups.find((gr) => gr.id === elsewhere.group_id);
           setFeedback({

@@ -61,7 +61,7 @@ export default function BarcodesPage() {
       </div>
 
       <p className="no-print mb-4 text-center text-base text-gray-500">
-        {students.length} باركود • عدة باراكد في كل صف على A4
+        {students.length} باركود • ٣ باركودات في كل صف على A4
       </p>
 
       <div ref={containerRef} className="print-barcode-grid">

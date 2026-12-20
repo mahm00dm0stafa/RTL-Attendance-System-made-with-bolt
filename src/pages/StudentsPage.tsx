@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Pencil, Trash2, QrCode, Search, Printer } from 'lucide-react';
+import { Plus, Pencil, Trash2, QrCode, Search, Printer, ScanBarcode } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../lib/auth';
 import { normalizeArabic } from '../lib/normalizeArabic';
@@ -8,6 +8,7 @@ import { errorMessage } from '../lib/errors';
 import { BarcodeCanvas } from '../components/BarcodeCanvas';
 import { Button, Card, Input, Label, Select, Spinner, EmptyState, ErrorBanner } from '../components/ui';
 import QRModal from '../components/QRModal';
+import BarcodeModal from '../components/BarcodeModal';
 import type { Group, Student } from '../lib/types';
 
 const emptyForm = { name: '', phone: '', parent_phone: '', group_id: '' };
@@ -22,6 +23,7 @@ export default function StudentsPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Student | null>(null);
   const [qrStudent, setQrStudent] = useState<Student | null>(null);
+  const [barcodeStudent, setBarcodeStudent] = useState<Student | null>(null);
   const [form, setForm] = useState(emptyForm);
   const [saving, setSaving] = useState(false);
 
@@ -174,6 +176,13 @@ export default function StudentsPage() {
               </div>
               <div className="flex gap-2">
                 <button
+                  onClick={() => setBarcodeStudent(s)}
+                  title="الباركود"
+                  className="rounded-xl bg-brand-50 p-2.5 text-brand-700 hover:bg-brand-100"
+                >
+                  <ScanBarcode size={20} />
+                </button>
+                <button
                   onClick={() => setQrStudent(s)}
                   title="رمز QR"
                   className="rounded-xl bg-brand-50 p-2.5 text-brand-700 hover:bg-brand-100"
@@ -250,6 +259,14 @@ export default function StudentsPage() {
       )}
 
       {qrStudent && <QRModal student={qrStudent} groupName={groupName(qrStudent.group_id)} onClose={() => setQrStudent(null)} />}
+
+      {barcodeStudent && (
+        <BarcodeModal
+          student={barcodeStudent}
+          groupName={groupName(barcodeStudent.group_id)}
+          onClose={() => setBarcodeStudent(null)}
+        />
+      )}
     </div>
   );
 }

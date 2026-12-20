@@ -88,25 +88,21 @@ export default function ReportsPage() {
   const exportCsv = () => {
     const rows: string[][] = [
       [`الفترة: من ${from} إلى ${to}`],
-      ['التاريخ', 'اسم الطالب', 'المجموعة', 'حاضر', 'غائب', 'إجمالي الجلسات', 'نسبة الحضور %'],
+      ['التاريخ', 'اسم الطالب', 'المجموعة', 'الحالة'],
     ];
-    perStudent.forEach((row) => {
-      const dates = Array.from(
-        new Set(
-          filteredRecords
-            .filter((r) => r.student_id === row.student.id)
-            .map((r) => sessionDates[r.session_id])
-            .filter(Boolean)
-        )
-      ).sort();
+    const dateSorted = [...filteredRecords].sort((a, b) => {
+      const da = sessionDates[a.session_id] ?? '';
+      const dbb = sessionDates[b.session_id] ?? '';
+      return da.localeCompare(dbb);
+    });
+    dateSorted.forEach((r) => {
+      const student = students.find((s) => s.id === r.student_id);
+      if (!student) return;
       rows.push([
-        dates.join(', '),
-        row.student.name,
-        groups.find((g) => g.id === row.student.group_id)?.name ?? '',
-        String(row.present),
-        String(row.absent),
-        String(row.total),
-        row.rate === null ? '' : String(row.rate),
+        formatDateNumeric(sessionDates[r.session_id] ?? ''),
+        student.name,
+        groups.find((g) => g.id === student.group_id)?.name ?? '',
+        r.status === 'present' ? 'حاضر' : 'غائب',
       ]);
     });
     const csv = '\uFEFF' + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
